@@ -1,5 +1,5 @@
 Портфолио: Оганнисян Рита
-Vite + React + TypeScript. Тёмный стиль, 8 кейсов, страница с вариантами монограммы.
+Vite + React + TypeScript. Тёмный монохромный стиль, 9 кейсов.
 Запуск
 ```bash
 npm install
@@ -10,11 +10,10 @@ npm run build      # сборка в папку dist
 Что	Где
 Тексты кейсов, порядок проектов, подписи к экранам	`src/data/projects.ts`
 Картинки	`public/img/<проект>/...` (webp). После замены обнови размеры в `src/data/imgmeta.json`
-Имя, Telegram, файл резюме, выбор монограммы	`src/config.ts`
+Имя, Telegram, файл резюме	`src/config.ts`
 Тексты главной («Обо мне», «Как я работаю»)	`src/pages/Home.tsx`
 Цвета, шрифты, отступы	`src/styles.css`, блок `:root`
 Резюме	`public/resume.pdf`
-Варианты монограммы: откройте сайт и добавьте `#/logo` к адресу. Нужный вариант (`ligature`, `ring` или `orbit`) впишите в `LOGO_VARIANT` в `src/config.ts`.
 Публикация бесплатно: GitHub + Vercel
 GitHub. Создай новый репозиторий на github.com (кнопка New, имя например `portfolio`, без README). В терминале VS Code в папке проекта:
 ```bash

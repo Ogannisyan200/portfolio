@@ -1,10 +1,12 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'
+import '@fontsource/cormorant-garamond/300.css'
+import '@fontsource/cormorant-garamond/300-italic.css'
+import '@fontsource/cormorant-garamond/400.css'
+import '@fontsource/onest/300.css'
+import '@fontsource/onest/400.css'
 import './styles.css'
-
-// включаем анимации появления только когда JS работает
-document.documentElement.classList.add('js')
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

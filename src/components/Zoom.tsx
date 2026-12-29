@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { img as getImg } from '../data/images'
 
-type Props = { name: string; alt: string; scroll?: boolean; maxH?: number }
+type Props = { name: string; alt: string; scroll?: boolean }
 
 /** Картинка, открывается на весь экран. scroll=true: длинный макет в окне с прокруткой. */
-export default function Zoom({ name, alt, scroll = false, maxH = 560 }: Props) {
+export default function Zoom({ name, alt, scroll = false }: Props) {
   const im = getImg(name)
   const [open, setOpen] = useState(false)
   const closeRef = useRef<HTMLButtonElement>(null)
@@ -22,26 +22,25 @@ export default function Zoom({ name, alt, scroll = false, maxH = 560 }: Props) {
     }
   }, [open])
 
-  const picture = (
-    <img src={im.src} width={im.w} height={im.h} alt={alt} loading="lazy" decoding="async" draggable={false} />
-  )
+  const show = () => setOpen(true)
 
   return (
     <>
-      {scroll ? (
-        <div className="shot shot--scroll" style={{ maxHeight: maxH }}>
-          <div className="shot__inner" tabIndex={0} aria-label={`${alt}. Прокручивается`}>
-            {picture}
-          </div>
-          <button type="button" className="shot__expand" onClick={() => setOpen(true)} aria-label="Открыть на весь экран">
-            На весь экран
-          </button>
-        </div>
-      ) : (
-        <button type="button" className="shot shot--btn" onClick={() => setOpen(true)} aria-label={`${alt}. Открыть на весь экран`}>
-          {picture}
-        </button>
-      )}
+      <div
+        className={scroll ? 'shot scroll' : 'shot'}
+        role="button"
+        tabIndex={0}
+        aria-label={`${alt}. Открыть на весь экран`}
+        onClick={show}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault()
+            show()
+          }
+        }}
+      >
+        <img src={im.src} width={im.w} height={im.h} alt={alt} loading="lazy" decoding="async" draggable={false} />
+      </div>
 
       {open && (
         <div className="lightbox" role="dialog" aria-modal="true" aria-label={alt} onClick={() => setOpen(false)}>

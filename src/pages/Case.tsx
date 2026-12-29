@@ -1,6 +1,5 @@
 import { useEffect } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
-import Reveal from '../components/Reveal'
 import Sections from '../components/Sections'
 import { bySlug, projects } from '../data/projects'
 
@@ -23,64 +22,59 @@ export default function Case() {
 
   return (
     <main className="case">
-      <div className="wrap">
-        <Link className="back" to="/" state={{ scroll: 'works' }}>← Все работы</Link>
+      <Link className="caps under" to="/" state={{ scroll: 'all' }}>← Все работы</Link>
+      <h1>{p.title}</h1>
+      <p className="sub">{p.subtitle}</p>
 
-        <header className="case__head">
-          <div className="label">{p.type}</div>
-          <h1 className="case__title">{p.title}</h1>
-          <p className="case__sub">{p.subtitle}</p>
-        </header>
+      <dl className="meta">
+        {[{ label: 'Роль', value: p.role }, ...p.meta].map((m) => (
+          <div key={m.label}><dt>{m.label}</dt><dd>{m.value}</dd></div>
+        ))}
+      </dl>
 
-        <dl className="meta">
-          <div><dt>Роль</dt><dd>{p.role}</dd></div>
-          {p.meta.map((m) => (
-            <div key={m.label}><dt>{m.label}</dt><dd>{m.value}</dd></div>
+      {p.note && <p className="note">{p.note}</p>}
+
+      <div className="two">
+        <div>
+          <div className="caps eyebrow">О проекте</div>
+          <p>{p.brief}</p>
+        </div>
+        <div>
+          <div className="caps eyebrow">Задача</div>
+          <p>{p.task}</p>
+        </div>
+      </div>
+
+      {p.stats && (
+        <div className="nums">
+          {p.stats.map((s) => (
+            <div key={s.label}><b>{s.value}</b><span>{s.label}</span></div>
           ))}
-        </dl>
+        </div>
+      )}
 
-        {p.note && <p className="nda">{p.note}</p>}
+      <section className="sec">
+        <h2>Что сделано <em>и почему</em></h2>
+        <div className="dec wrapg">
+          {p.decisions.map((d) => (
+            <div key={d.title}>
+              <h3>{d.title}</h3>
+              <p>{d.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
-        <Reveal className="intro">
-          <div>
-            <div className="label">О проекте</div>
-            <p>{p.brief}</p>
-          </div>
-          <div>
-            <div className="label">Задача</div>
-            <p>{p.task}</p>
-          </div>
-        </Reveal>
+      <Sections key={p.slug} sections={p.sections} title={p.title} />
 
-        {p.stats && (
-          <Reveal className="stats">
-            {p.stats.map((s) => (
-              <div key={s.label}><b>{s.value}</b><span>{s.label}</span></div>
-            ))}
-          </Reveal>
-        )}
-
-        <section className="decisions">
-          <Reveal><h2 className="h2 h2--sm">Что сделано и почему</h2></Reveal>
-          <div className="decisions__grid">
-            {p.decisions.map((d, i) => (
-              <Reveal key={d.title} delay={(i % 2) * 70}>
-                <h3>{d.title}</h3>
-                <p>{d.text}</p>
-              </Reveal>
-            ))}
-          </div>
-        </section>
-
-        <Sections sections={p.sections} title={p.title} />
-
-        <Reveal className="next">
-          <div className="label">Следующая работа</div>
-          <Link to={`/work/${next.slug}`} className="next__link">
-            <span>{next.title}</span>
-            <i aria-hidden="true">→</i>
-          </Link>
-        </Reveal>
+      <div className="next">
+        <div>
+          <div className="caps eyebrow">Следующая работа</div>
+          <h2>{next.title}</h2>
+        </div>
+        <Link className="circ caps" to={`/work/${next.slug}`}>
+          <i>→</i>Открыть
+        </Link>
       </div>
     </main>
   )

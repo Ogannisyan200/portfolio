@@ -1,28 +1,13 @@
 import { useState } from 'react'
-import type { Section } from '../data/projects'
+import type { Section, Shot } from '../data/projects'
 import Zoom from './Zoom'
-import Reveal from './Reveal'
 
-function Head({ title, text }: { title?: string; text?: string }) {
-  if (!title && !text) return null
+function Figure({ shot, alt }: { shot: Shot; alt: string }) {
   return (
-    <div className="sec__head">
-      {title && <h2>{title}</h2>}
-      {text && <p>{text}</p>}
-    </div>
-  )
-}
-
-function Tabs({ items, value, onChange, label }: { items: { label: string }[]; value: number; onChange: (i: number) => void; label: string }) {
-  if (items.length < 2) return <div className="cmp__label">{items[0]?.label}</div>
-  return (
-    <div className="tabs" role="tablist" aria-label={label}>
-      {items.map((it, i) => (
-        <button key={it.label} role="tab" type="button" aria-selected={value === i} className="tab" onClick={() => onChange(i)}>
-          {it.label}
-        </button>
-      ))}
-    </div>
+    <figure>
+      <Zoom name={shot.img} alt={shot.caption ?? alt} scroll={shot.scroll} />
+      {shot.caption && <figcaption>{shot.caption}</figcaption>}
+    </figure>
   )
 }
 
@@ -30,52 +15,46 @@ export default function Sections({ sections, title }: { sections: Section[]; tit
   return (
     <>
       {sections.map((s, i) => (
-        <Reveal key={i} className="sec">
-          <Head title={s.title} text={s.text} />
-          {s.kind === 'gallery' && (
-            <div className={`gal gal--${s.cols ?? 2}`}>
-              {s.shots.map((sh) => (
-                <figure key={sh.img} className="gal__item">
-                  <Zoom name={sh.img} alt={sh.caption ?? `${title}, ${s.title ?? 'экран'}`} scroll={sh.scroll} maxH={s.cols === 3 ? 520 : 600} />
-                  {sh.caption && <figcaption>{sh.caption}</figcaption>}
-                </figure>
-              ))}
-            </div>
-          )}
-          {s.kind === 'phones' && (
-            <div className="phones">
-              {s.shots.map((sh) => (
-                <figure key={sh.img} className="phone">
-                  <div className="phone__frame">
-                    <Zoom name={sh.img} alt={sh.caption ?? `${title}, мобильная версия`} scroll={sh.scroll} maxH={640} />
-                  </div>
-                  {sh.caption && <figcaption>{sh.caption}</figcaption>}
-                </figure>
-              ))}
-            </div>
-          )}
-          {s.kind === 'compare' && <Compare s={s} title={title} />}
-        </Reveal>
+        <section key={i} className="sec">
+          {s.title && <h2>{s.title}</h2>}
+          {s.text && <p>{s.text}</p>}
+          <div className="wrapg">
+            {s.kind === 'gallery' && (
+              <div className={`gal c${s.cols ?? 2}`}>
+                {s.shots.map((sh) => <Figure key={sh.img} shot={sh} alt={title} />)}
+              </div>
+            )}
+            {s.kind === 'phones' && (
+              <div className="phones">
+                {s.shots.map((sh) => <Figure key={sh.img} shot={sh} alt={`${title}, мобильная версия`} />)}
+              </div>
+            )}
+            {s.kind === 'compare' && (
+              <div className="cmp">
+                <Side label="До" items={s.before} title={title} />
+                <Side label="После" items={s.after} title={title} />
+              </div>
+            )}
+          </div>
+        </section>
       ))}
     </>
   )
 }
 
-function Compare({ s, title }: { s: Extract<Section, { kind: 'compare' }>; title: string }) {
-  const [b, setB] = useState(0)
-  const [a, setA] = useState(0)
+function Side({ label, items, title }: { label: string; items: { label: string; img: string }[]; title: string }) {
+  const [n, setN] = useState(0)
   return (
-    <div className="cmp">
-      <div className="cmp__col">
-        <div className="cmp__tag">До</div>
-        <Tabs items={s.before} value={b} onChange={setB} label="Прежний сайт" />
-        <Zoom key={s.before[b].img} name={s.before[b].img} alt={`${title}, прежний сайт: ${s.before[b].label}`} scroll maxH={620} />
+    <div>
+      <div className="caps">{label}</div>
+      <div className="tabs" role="tablist" aria-label={label}>
+        {items.map((it, i) => (
+          <button key={it.label} role="tab" type="button" aria-selected={n === i} onClick={() => setN(i)}>
+            {it.label}
+          </button>
+        ))}
       </div>
-      <div className="cmp__col">
-        <div className="cmp__tag cmp__tag--after">После</div>
-        <Tabs items={s.after} value={a} onChange={setA} label="Новый макет" />
-        <Zoom key={s.after[a].img} name={s.after[a].img} alt={`${title}, новый макет: ${s.after[a].label}`} scroll maxH={620} />
-      </div>
+      <Zoom key={items[n].img} name={items[n].img} alt={`${title}: ${items[n].label}`} scroll />
     </div>
   )
 }
