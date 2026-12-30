@@ -34,6 +34,12 @@ export default function Case() {
 
       {p.note && <p className="note">{p.note}</p>}
 
+      {p.link && (
+        <a className="circ caps" href={p.link.href} target="_blank" rel="noreferrer">
+          <i>↗</i>{p.link.label}
+        </a>
+      )}
+
       <div className="two">
         <div>
           <div className="caps eyebrow">О проекте</div>

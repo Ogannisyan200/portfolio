@@ -10,9 +10,6 @@ export default function Footer() {
         <a className="circ caps" href={PERSON.telegramUrl} target="_blank" rel="noreferrer">
           <i><Star /></i>Написать в Telegram
         </a>
-        <a className="circ caps" href={PERSON.resume} download>
-          <i>↓</i>Скачать резюме
-        </a>
       </div>
       <div className="logo"><Logo /></div>
       <div className="name">{PERSON.nameLatin}</div>

@@ -5,7 +5,6 @@ import Logo from '../components/Logo'
 import Tile from '../components/Tile'
 import { Star } from '../components/Icons'
 import { bySlug, categories, projects, type Category } from '../data/projects'
-import { PERSON } from '../config'
 
 const skills = ['Figma', 'Дизайн-системы', 'Прототипирование', 'UX и UI', 'Адаптивный дизайн', 'Лендинги', 'Брендбуки', 'Photoshop', 'Illustrator', 'React', 'TypeScript', 'HTML и CSS', 'Storybook']
 
@@ -17,7 +16,7 @@ const steps = [
 ]
 
 /** Три проекта в блоке «Избранное» */
-const featured = ['egeland', 'lumen', 'sochigu']
+const featured = ['nadlom', 'lumen', 'sochigu']
 
 export default function Home() {
   const [cat, setCat] = useState<'all' | Category>('all')
@@ -119,14 +118,7 @@ export default function Home() {
               <p>Я дизайнер, который умеет в код. Мне интересны и продуманные сценарии, и аккуратный интерфейс, и момент, когда макет оживает в браузере.</p>
               <p>Работаю в продуктовой команде образовательной платформы: проектирую кабинеты, таблицы, тренажёры и дашборды, а потом сама собираю их на React и TypeScript. Поэтому в моих макетах сразу есть все состояния, сетка и компоненты.</p>
               <div className="skills">{skills.map((s) => <span key={s}>{s}</span>)}</div>
-              <a className="circ caps" href={PERSON.resume} download>
-                <i>↓</i>Скачать резюме
-              </a>
             </div>
-          </div>
-          <div className="nums">
-            <div><b>210 000+</b><span>школьников пользуются интерфейсами платформы EL</span></div>
-            <div><b>3 000</b><span>наставников работают в таблицах, которые я спроектировала</span></div>
           </div>
         </div>
       </section>

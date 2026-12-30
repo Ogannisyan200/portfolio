@@ -29,6 +29,16 @@ export default function Sections({ sections, title }: { sections: Section[]; tit
                 {s.shots.map((sh) => <Figure key={sh.img} shot={sh} alt={`${title}, мобильная версия`} />)}
               </div>
             )}
+            {s.kind === 'video' && (
+              <div className="videos">
+                {s.videos.map((v) => (
+                  <figure key={v.src} className={v.tall ? 'tall' : undefined}>
+                    <video src={v.src} poster={v.poster} controls playsInline preload="metadata" aria-label={v.label} />
+                    <figcaption>{v.label}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            )}
             {s.kind === 'compare' && (
               <div className="cmp">
                 <Side label="До" items={s.before} title={title} />

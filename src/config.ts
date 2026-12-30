@@ -3,5 +3,4 @@ export const PERSON = {
   nameLatin: 'Rita Oganissyan',
   telegram: 'riitarq',
   telegramUrl: 'https://t.me/riitarq',
-  resume: 'resume.pdf',
 }
